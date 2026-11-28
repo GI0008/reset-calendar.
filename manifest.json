@@ -1,7 +1,7 @@
 {
-  "name": "RESET — Daily Calendar",
-  "short_name": "RESET",
-  "description": "Personal daily color calendar for productivity, nutrition, and training.",
+  "name": "SelfSet — Daily Calendar",
+  "short_name": "SelfSet",
+  "description": "Minimal personal calendar for consistency, wellness, and self-improvement.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

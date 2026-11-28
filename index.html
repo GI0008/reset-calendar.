@@ -6,21 +6,24 @@
 <meta name="theme-color" content="#111214">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
-<title>RESET — Calendar</title>
+<title>SelfSet</title>
 <style>
-:root{color-scheme:dark;--bg:#111214;--panel:#1c1d20;--line:#303136;--muted:#92939a;--red:#d95752;--yellow:#e4bb50;--green:#56a978}
+:root{color-scheme:dark;--bg:#111214;--panel:#1c1d20;--line:#303136;--muted:#92939a;--red:#d95752;--yellow:#e4bb50;--green:#93977E;--accent:#93977E}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#f4f3f1;font-family:Arial,system-ui,sans-serif;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);min-height:100vh}
+body{margin:0;background:var(--bg);color:#f4f3f1;font-family:Inter,Arial,system-ui,sans-serif; text-transform:uppercase; letter-spacing:.035em;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);min-height:100vh}
 main{max-width:480px;margin:0 auto;padding:24px 0 36px}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}
-.logo{font-size:13px;letter-spacing:5px;font-weight:700}.year{color:var(--muted);font-size:13px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.account{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.langbtn{padding:8px 6px;font-size:11px;color:var(--green);width:74px;min-width:74px;flex:0 0 74px;text-align:center;white-space:nowrap;letter-spacing:.02em}.authbtn{border:1px solid var(--line);background:var(--panel);color:#f4f3f1;border-radius:10px;padding:9px 11px;font-size:12px}
+.syncstatus{font-size:10px;color:var(--muted);max-width:150px;text-align:right}
+.logo{font-size:13px;letter-spacing:5px;font-weight:700;text-transform:none}.year{color:var(--muted);font-size:13px}
 .nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
 .nav button{width:42px;height:42px;border:1px solid var(--line);background:var(--panel);color:white;border-radius:12px;font-size:24px}
 .month{font-size:25px;font-weight:700}
 .week,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
 .week{margin-bottom:8px}
 .week div{text-align:center;color:var(--muted);font-size:11px;padding:8px 0}
-.day{width:100%;aspect-ratio:1;border:1px solid #303136;border-radius:11px;background:#202125;color:#f4f3f1;font-size:14px;font-weight:600}
+.day{width:100%;aspect-ratio:1;transition:background-color .2s ease,border-color .2s ease,transform .16s ease;border:1px solid #303136;border-radius:11px;background:#202125;color:#f4f3f1;font-size:14px;font-weight:600}
 .day:active{transform:scale(.96)}
 .day.empty{visibility:hidden}
 .day.red{background:var(--red);border-color:var(--red);color:white}
@@ -44,60 +47,79 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 .choice{border:0;border-radius:12px;padding:17px 5px;font-size:13px;font-weight:700;color:white}
 .choice.red{background:var(--red)}.choice.yellow{background:var(--yellow);color:#171717}.choice.green{background:var(--green)}
 .clear{display:block;margin:13px auto 0;background:none;border:0;color:var(--muted);padding:9px}
+.custom-section{margin:0 0 26px}.section-title{font-size:11px;letter-spacing:2px;color:var(--muted);margin:0 0 12px}.palette{display:flex;gap:10px;flex-wrap:wrap}.swatch{width:34px;height:34px;border-radius:10px;border:2px solid #ffffff18;cursor:pointer}.swatch.add{background:var(--panel);color:#eee;border:1px solid var(--line);font-size:20px}.custom-list{display:grid;gap:9px;margin-top:12px}.custom-row{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px 12px}.custom-chip{width:13px;height:42px;border-radius:6px;flex:none}.custom-desc{flex:1;min-width:0;font-size:12px;color:#ddd;outline:none}.custom-desc:empty:before{content:attr(data-placeholder);color:var(--muted)}.custom-delete{border:0;background:none;color:var(--muted);font-size:18px;padding:5px}.settings{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px;margin-top:8px;color:var(--muted);font-size:11px}.toggle{accent-color:var(--accent)}.metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:10px}.stat small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
 </style>
 </head>
 <body>
 <main>
-<header><div class="logo">RESET</div><div class="year" id="year"></div></header>
+<header><div><div class="logo">SelfSet</div><div class="year" id="year"></div></div><div class="account"><button class="authbtn langbtn" id="langToggle" type="button">GE / EN</button><span class="syncstatus" id="syncstatus">DEVICE DATA</span><button class="authbtn" id="login">SIGN IN WITH GOOGLE</button><button class="authbtn" id="logout" style="display:none">SIGN OUT</button></div></header>
 <div class="nav">
-<button id="prev" aria-label="წინა თვე">‹</button>
-<div class="month" id="month">კალენდარი</div>
-<button id="next" aria-label="შემდეგი თვე">›</button>
+<button id="prev" aria-label="PREVIOUS MONTH">‹</button>
+<div class="month" id="month">CALENDAR</div>
+<button id="next" aria-label="NEXT MONTH">›</button>
 </div>
 <div class="week" id="week">
-<div>ორშ</div><div>სამ</div><div>ოთხ</div><div>ხუთ</div><div>პარ</div><div>შაბ</div><div>კვ</div>
+<div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div><div>SUN</div>
 </div>
-<div class="days" id="days" aria-label="თვის კალენდარი"></div>
+<div class="days" id="days" aria-label="თვის CALENDAR"></div>
 <div class="legend">
-<span><i class="dot" style="background:var(--red)"></i>წითელი</span>
-<span><i class="dot" style="background:var(--yellow)"></i>ყვითელი</span>
-<span><i class="dot" style="background:var(--green)"></i>მწვანე</span>
+<span><i class="dot" style="background:var(--red)"></i>RED</span>
+<span><i class="dot" style="background:var(--yellow)"></i>YELLOW</span>
+<span><i class="dot" style="background:var(--green)"></i>GREEN</span>
 </div>
+<section class="custom-section"><div class="section-title">COLOR MEANINGS</div><div class="palette" id="palette"><button class="swatch" style="background:#93977E" data-addcolor="#93977E" title="Olive"></button><button class="swatch" style="background:#D9A441" data-addcolor="#D9A441" title="Amber"></button><button class="swatch" style="background:#D96B6B" data-addcolor="#D96B6B" title="Red"></button><button class="swatch" style="background:#7398C4" data-addcolor="#7398C4" title="Blue"></button><button class="swatch" style="background:#A586C8" data-addcolor="#A586C8" title="Violet"></button><button class="swatch add" id="customAdd" title="Add custom color">+</button></div><div class="custom-list" id="customList"></div></section>
 <section class="stats">
-<div class="stats-title">თვის შეჯამება</div>
+<div class="stats-title">MONTH SUMMARY</div>
 <div class="stats-grid">
-<div class="stat"><div class="num" id="redcount" style="color:var(--red)">0</div><div class="label">წითელი დღე</div></div>
-<div class="stat"><div class="num" id="yellowcount" style="color:var(--yellow)">0</div><div class="label">ყვითელი დღე</div></div>
-<div class="stat"><div class="num" id="greencount" style="color:var(--green)">0</div><div class="label">მწვანე დღე</div></div>
-</div>
-</section>
+<div class="stat"><div class="num" id="redcount" style="color:var(--red)">0</div><div class="label">RED DAYS</div></div>
+<div class="stat"><div class="num" id="yellowcount" style="color:var(--yellow)">0</div><div class="label">YELLOW DAYS</div></div>
+<div class="stat"><div class="num" id="greencount" style="color:var(--green)">0</div><div class="label">GREEN DAYS</div></div>
+</div><div class="metric-row"><div class="stat"><div class="num" id="streak">0</div><div class="label">DAY STREAK</div></div><div class="stat"><div class="num" id="monthdone">0</div><div class="label">DAYS MARKED</div></div><div class="stat"><div class="num" id="consistency">0%</div><div class="label">CONSISTENCY</div></div></div>
+</section><div class="settings"><span>SOUND EFFECTS</span><label><input type="checkbox" class="toggle" id="soundToggle" checked></label><span>HAPTIC</span><label><input type="checkbox" class="toggle" id="hapticToggle" checked></label></div>
 </main>
 <div class="overlay" id="overlay">
 <div class="sheet">
-<div class="sheethead"><span id="pickeddate">აირჩიე ფერი</span><button class="close" id="close">×</button></div>
-<div class="choices">
-<button class="choice red" data-color="red">წითელი</button>
-<button class="choice yellow" data-color="yellow">ყვითელი</button>
-<button class="choice green" data-color="green">მწვანე</button>
+<div class="sheethead"><span id="pickeddate">SELECT COLOR</span><button class="close" id="close">×</button></div>
+<div class="choices" id="choices">
+<button class="choice red" data-color="red">RED</button>
+<button class="choice yellow" data-color="yellow">YELLOW</button>
+<button class="choice green" data-color="green">GREEN</button>
 </div>
-<button class="clear" id="clear">ფერის წაშლა</button>
+<button class="clear" id="clear">CLEAR COLOR</button>
 </div>
 </div>
-<script>
-(function(){
-const months=['იანვარი','თებერვალი','მარტი','აპრილი','მაისი','ივნისი','ივლისი','აგვისტო','სექტემბერი','ოქტომბერი','ნოემბერი','დეკემბერი'];
-const today=new Date();let y=today.getFullYear(),m=today.getMonth(),selected=null,marks={};
-try{marks=JSON.parse(localStorage.getItem('reset-calendar-v2')||'{}')||{}}catch(e){marks={}}
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js';
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js';
+import { getFirestore, doc, getDoc, setDoc } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js';
+const firebaseConfig={apiKey:"AIzaSyCMfQNIex6R5-4J-ePucX5Far2r90H_4oA",authDomain:"selfset-fe5d5.firebaseapp.com",projectId:"selfset-fe5d5",storageBucket:"selfset-fe5d5.firebasestorage.app",messagingSenderId:"420662170392",appId:"1:420662170392:web:98803fb8c4f756d4c9c46d"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),provider=new GoogleAuthProvider();
+const translations={
+ ka:{months:['იანვარი','თებერვალი','მარტი','აპრილი','მაისი','ივნისი','ივლისი','აგვისტო','სექტემბერი','ოქტომბერი','ნოემბერი','დეკემბერი'],week:['ორშ','სამ','ოთხ','ხუთ','პარ','შაბ','კვი'],calendar:'კალენდარი',device:'მოწყობილობის მონაცემები',login:'Google-ით შესვლა',logout:'გასვლა',red:'წითელი',yellow:'ყვითელი',green:'მწვანე',colorMeaning:'ფერების მნიშვნელობები',monthSummary:'თვის შეჯამება',redDays:'წითელი დღეები',yellowDays:'ყვითელი დღეები',greenDays:'მწვანე დღეები',streak:'უწყვეტი დღეები',daysMarked:'მონიშნული დღეები',consistency:'თანმიმდევრულობა',sound:'ხმოვანი ეფექტები',haptic:'ვიბრაცია',selectColor:'აირჩიე ფერი',clear:'ფერის წაშლა',addMeaning:'მნიშვნელობის დამატება',custom:'სხვა ფერი',syncing:'სინქრონიზაცია…',synced:'ღრუბელში შენახულია',syncFailed:'სინქრონიზაცია ვერ მოხერხდა',signInFailed:'შესვლა ვერ მოხერხდა',cloudLoading:'ღრუბლიდან ჩატვირთვა…',cloudFailed:'ღრუბელთან კავშირი ვერ მოხერხდა',prev:'წინა თვე',next:'შემდეგი თვე',hexPrompt:'შეიყვანე HEX ფერი (მაგ. #88AABB):'},
+ en:{months:['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'],week:['MON','TUE','WED','THU','FRI','SAT','SUN'],calendar:'CALENDAR',device:'DEVICE DATA',login:'SIGN IN WITH GOOGLE',logout:'SIGN OUT',red:'RED',yellow:'YELLOW',green:'GREEN',colorMeaning:'COLOR MEANINGS',monthSummary:'MONTH SUMMARY',redDays:'RED DAYS',yellowDays:'YELLOW DAYS',greenDays:'GREEN DAYS',streak:'DAY STREAK',daysMarked:'DAYS MARKED',consistency:'CONSISTENCY',sound:'SOUND EFFECTS',haptic:'HAPTIC',selectColor:'SELECT COLOR',clear:'CLEAR COLOR',addMeaning:'ADD MEANING',custom:'CUSTOM',syncing:'SYNCING…',synced:'SYNCED TO CLOUD',syncFailed:'SYNC FAILED',signInFailed:'SIGN IN FAILED',cloudLoading:'LOADING FROM CLOUD…',cloudFailed:'CLOUD CONNECTION FAILED',prev:'PREVIOUS MONTH',next:'NEXT MONTH',hexPrompt:'Enter HEX color (e.g. #88AABB):'}
+};
+const today=new Date();let lang=localStorage.getItem('selfset-lang')==='en'?'en':'ka';let y=today.getFullYear(),m=today.getMonth(),selected=null,marks={},customColors=[],soundOn=true,hapticOn=true,currentUser=null,cloudReady=false;
+function t(key){return translations[lang][key]||key}
+function applyLanguage(){document.documentElement.lang=lang==='ka'?'ka':'en';el('langToggle').textContent=lang==='ka'?'GE / EN':'EN / GE';el('login').textContent=t('login');el('logout').textContent=t('logout');el('syncstatus').textContent=t('device');el('month').textContent=t('calendar');el('week').innerHTML=translations[lang].week.map(d=>'<div>'+d+'</div>').join('');el('days').setAttribute('aria-label',t('calendar'));document.querySelector('.legend').innerHTML='<span><i class="dot" style="background:var(--red)"></i>'+t('red')+'</span><span><i class="dot" style="background:var(--yellow)"></i>'+t('yellow')+'</span><span><i class="dot" style="background:var(--green)"></i>'+t('green')+'</span>';document.querySelector('.custom-section .section-title').textContent=t('colorMeaning');document.querySelector('.stats-title').textContent=t('monthSummary');document.querySelectorAll('.stats-grid .label')[0].textContent=t('redDays');document.querySelectorAll('.stats-grid .label')[1].textContent=t('yellowDays');document.querySelectorAll('.stats-grid .label')[2].textContent=t('greenDays');document.querySelectorAll('.metric-row .label')[0].textContent=t('streak');document.querySelectorAll('.metric-row .label')[1].textContent=t('daysMarked');document.querySelectorAll('.metric-row .label')[2].textContent=t('consistency');const settings=document.querySelector('.settings');settings.children[0].textContent=t('sound');settings.children[2].textContent=t('haptic');el('pickeddate').textContent=t('selectColor');el('clear').textContent=t('clear');el('prev').setAttribute('aria-label',t('prev'));el('next').setAttribute('aria-label',t('next'));document.querySelectorAll('.choice.red')[0].textContent=t('red');document.querySelector('.choice.yellow').textContent=t('yellow');document.querySelector('.choice.green').textContent=t('green');localStorage.setItem('selfset-lang',lang)}
+try{const saved=JSON.parse(localStorage.getItem('reset-calendar-v2')||'{}');marks=saved.marks||saved||{};customColors=saved.customColors||[];customColors.forEach(c=>{if(c.meaning&&!c.meanings){c.meanings={};c.meanings[y+'-'+String(m+1).padStart(2,'0')]=c.meaning;delete c.meaning}});soundOn=saved.soundOn!==false;hapticOn=saved.hapticOn!==false;lang=saved.lang==='en'?'en':lang}catch(e){marks={};customColors=[]}
 const el=id=>document.getElementById(id);
+function setStatus(msg){el('syncstatus').textContent=msg}
+function saveLocal(){try{localStorage.setItem('reset-calendar-v2',JSON.stringify({marks,customColors,soundOn,hapticOn}))}catch(e){}}
+function monthMeaningKey(){return y+'-'+String(m+1).padStart(2,'0')}
+function meaningFor(c){return (c.meanings&&c.meanings[monthMeaningKey()])||''}
+function playTone(kind){if(!soundOn)return;try{const ctx=new (window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=kind==='green'?720:kind==='yellow'?500:kind==='red'?340:600;g.gain.setValueAtTime(.0001,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.035,ctx.currentTime+.015);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.16);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.17);o.onended=()=>ctx.close()}catch(e){}}
+function vibrate(){if(hapticOn&&navigator.vibrate)navigator.vibrate(12)}
+function renderCustom(){const list=el('customList');list.innerHTML='';const choices=el('choices');choices.querySelectorAll('.custom-choice').forEach(n=>n.remove());customColors.forEach(c=>{const b=document.createElement('button');b.className='choice custom-choice';b.textContent=meaningFor(c)||t('custom');b.style.background=c.color;b.style.color='#fff';b.dataset.color='custom:'+c.color;choices.appendChild(b)});customColors.forEach((c,i)=>{const row=document.createElement('div');row.className='custom-row';const chip=document.createElement('div');chip.className='custom-chip';chip.style.background=c.color;const desc=document.createElement('div');desc.className='custom-desc';desc.contentEditable='true';desc.spellcheck=false;desc.textContent=meaningFor(c);desc.setAttribute('data-placeholder',t('addMeaning'));desc.addEventListener('blur',()=>{if(!customColors[i].meanings)customColors[i].meanings={};customColors[i].meanings[monthMeaningKey()]=desc.textContent.trim();saveLocal();saveCloud()});const del=document.createElement('button');del.className='custom-delete';del.textContent='×';del.title='Remove meaning for this month';del.onclick=()=>{if(c.meanings)delete c.meanings[monthMeaningKey()];saveLocal();renderCustom();saveCloud()};row.append(chip,desc,del);list.appendChild(row)})}
+async function saveCloud(){if(!currentUser||!cloudReady)return;setStatus(t('syncing'));try{await setDoc(doc(db,'users',currentUser.uid,'calendar','marks'),{marks,customColors,soundOn,hapticOn,lang,updatedAt:Date.now()});setStatus(t('synced'))}catch(e){console.error(e);setStatus(t('syncFailed'))}}
 function dateKey(year,month,day){return year+'-'+String(month+1).padStart(2,'0')+'-'+String(day).padStart(2,'0')}
 function render(){
- el('year').textContent=y;el('month').textContent=months[m];
+ el('year').textContent=y;el('month').textContent=translations[lang].months[m];
  const offset=(new Date(y,m,1).getDay()+6)%7, total=new Date(y,m+1,0).getDate();
  let out='';
  for(let i=0;i<offset;i++)out+='<div class="day empty" aria-hidden="true"></div>';
  for(let d=1;d<=total;d++){
   const k=dateKey(y,m,d),c=marks[k]||'',isToday=y===today.getFullYear()&&m===today.getMonth()&&d===today.getDate();
-  out+='<button type="button" class="day '+c+(isToday?' today':'')+'" data-day="'+d+'">'+d+'</button>';
+  const custom=c.startsWith('custom:')?c.slice(7):'';out+='<button type="button" class="day '+(custom?'custom-day':c)+(isToday?' today':'')+'" '+(custom?'style="background:'+custom+';border-color:'+custom+';color:white"':'')+' data-day="'+d+'">'+d+'</button>';
  }
  el('days').innerHTML=out;
  el('days').querySelectorAll('[data-day]').forEach(b=>b.addEventListener('click',()=>openDay(Number(b.dataset.day))));
@@ -106,17 +128,37 @@ function render(){
  el('redcount').textContent=vals.filter(v=>v==='red').length;
  el('yellowcount').textContent=vals.filter(v=>v==='yellow').length;
  el('greencount').textContent=vals.filter(v=>v==='green').length;
+ const marked=vals.filter(v=>!!v).length,daysInMonth=total;el('monthdone').textContent=marked+'/'+daysInMonth;el('consistency').textContent=Math.round(marked/daysInMonth*100)+'%';
+ let streak=0;const start=new Date(today.getFullYear(),today.getMonth(),today.getDate());for(let q=new Date(start);;q.setDate(q.getDate()-1)){const key=dateKey(q.getFullYear(),q.getMonth(),q.getDate());if(marks[key])streak++;else break;}el('streak').textContent=streak;
+ renderCustom();
 }
-function openDay(d){selected=dateKey(y,m,d);el('pickeddate').textContent=d+' '+months[m]+' '+y;el('overlay').classList.add('show')}
+function openDay(d){selected=dateKey(y,m,d);el('pickeddate').textContent=d+' '+translations[lang].months[m]+' '+y;el('overlay').classList.add('show')}
 function close(){el('overlay').classList.remove('show')}
+el('langToggle').addEventListener('click',()=>{lang=lang==='ka'?'en':'ka';applyLanguage();render();saveCloud()});
 el('prev').addEventListener('click',()=>{m--;if(m<0){m=11;y--}render()});
 el('next').addEventListener('click',()=>{m++;if(m>11){m=0;y++}render()});
 el('close').addEventListener('click',close);
 el('overlay').addEventListener('click',e=>{if(e.target===el('overlay'))close()});
-document.querySelectorAll('[data-color]').forEach(b=>b.addEventListener('click',()=>{if(!selected)return;marks[selected]=b.dataset.color;try{localStorage.setItem('reset-calendar-v2',JSON.stringify(marks))}catch(e){}render();close()}));
-el('clear').addEventListener('click',()=>{if(!selected)return;delete marks[selected];try{localStorage.setItem('reset-calendar-v2',JSON.stringify(marks))}catch(e){}render();close()});
-render();
-})();
+el('choices').addEventListener('click',e=>{const b=e.target.closest('[data-color]');if(!b||!selected)return;marks[selected]=b.dataset.color;playTone(b.dataset.color==='custom'?'custom':b.dataset.color);vibrate();saveLocal();render();close();saveCloud()});
+el('clear').addEventListener('click',()=>{if(!selected)return;delete marks[selected];saveLocal();render();close();saveCloud()});
+document.querySelectorAll('[data-addcolor]').forEach(b=>b.addEventListener('click',()=>{const color=b.dataset.addcolor;if(customColors.some(c=>c.color===color))return;customColors.push({color,meaning:''});saveLocal();renderCustom();saveCloud();playTone('custom');vibrate()}));
+el('customAdd').addEventListener('click',()=>{const color=prompt(t('hexPrompt'));if(color&&/^#[0-9a-fA-F]{6}$/.test(color)&&!customColors.some(c=>c.color.toLowerCase()===color.toLowerCase())){customColors.push({color,meaning:''});saveLocal();renderCustom();saveCloud();playTone('custom');vibrate()}});
+el('soundToggle').checked=soundOn;el('soundToggle').addEventListener('change',()=>{soundOn=el('soundToggle').checked;saveLocal();saveCloud()});el('hapticToggle').checked=hapticOn;el('hapticToggle').addEventListener('change',()=>{hapticOn=el('hapticToggle').checked;saveLocal();saveCloud()});
+el('login').addEventListener('click',async()=>{try{await signInWithPopup(auth,provider)}catch(e){console.error(e);setStatus(t('signInFailed'))}});
+el('logout').addEventListener('click',async()=>{try{await signOut(auth)}catch(e){console.error(e)}});
+onAuthStateChanged(auth,async user=>{
+ currentUser=user;cloudReady=false;
+ el('login').style.display=user?'none':'inline-block';el('logout').style.display=user?'inline-block':'none';
+ if(!user){setStatus(t('device'));render();return}
+ setStatus(t('cloudLoading'));
+ try{
+  const ref=doc(db,'users',user.uid,'calendar','marks'),snap=await getDoc(ref);
+  if(snap.exists()&&snap.data().marks&&typeof snap.data().marks==='object'){marks=snap.data().marks;customColors=snap.data().customColors||customColors;customColors.forEach(c=>{if(c.meaning&&!c.meanings){c.meanings={};c.meanings[y+'-'+String(m+1).padStart(2,'0')]=c.meaning;delete c.meaning}});soundOn=snap.data().soundOn!==false;hapticOn=snap.data().hapticOn!==false;if(snap.data().lang)lang=snap.data().lang;saveLocal();el('soundToggle').checked=soundOn;el('hapticToggle').checked=hapticOn;}
+  else {await setDoc(ref,{marks,customColors,soundOn,hapticOn,lang,updatedAt:Date.now()});}
+  cloudReady=true;setStatus(t('synced'));render();
+ }catch(e){console.error(e);setStatus(t('cloudFailed'));render()}
+});
+applyLanguage();render();
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("service-worker.js").catch(()=>{}));}</script>
 </body>
