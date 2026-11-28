@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111214">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<title>RESET — Calendar</title>
+<style>
+:root{color-scheme:dark;--bg:#111214;--panel:#1c1d20;--line:#303136;--muted:#92939a;--red:#d95752;--yellow:#e4bb50;--green:#56a978}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#f4f3f1;font-family:Arial,system-ui,sans-serif;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);min-height:100vh}
+main{max-width:480px;margin:0 auto;padding:24px 0 36px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}
+.logo{font-size:13px;letter-spacing:5px;font-weight:700}.year{color:var(--muted);font-size:13px}
+.nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.nav button{width:42px;height:42px;border:1px solid var(--line);background:var(--panel);color:white;border-radius:12px;font-size:24px}
+.month{font-size:25px;font-weight:700}
+.week,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.week{margin-bottom:8px}
+.week div{text-align:center;color:var(--muted);font-size:11px;padding:8px 0}
+.day{width:100%;aspect-ratio:1;border:1px solid #303136;border-radius:11px;background:#202125;color:#f4f3f1;font-size:14px;font-weight:600}
+.day:active{transform:scale(.96)}
+.day.empty{visibility:hidden}
+.day.red{background:var(--red);border-color:var(--red);color:white}
+.day.yellow{background:var(--yellow);border-color:var(--yellow);color:#171717}
+.day.green{background:var(--green);border-color:var(--green);color:white}
+.day.today{outline:2px solid #f4f3f1;outline-offset:2px}
+.legend{display:flex;justify-content:center;gap:18px;margin:24px 0 30px}
+.legend span{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:11px}
+.dot{width:9px;height:9px;border-radius:3px}
+.stats{border-top:1px solid var(--line);padding-top:18px}
+.stats-title{font-size:11px;letter-spacing:2px;color:var(--muted);margin-bottom:13px}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{background:var(--panel);border-radius:13px;padding:13px 10px}
+.num{font-size:24px;font-weight:700}.label{font-size:11px;color:var(--muted);margin-top:4px}
+.overlay{display:none;position:fixed;inset:0;background:#000a;align-items:flex-end;justify-content:center;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+.overlay.show{display:flex}
+.sheet{width:100%;max-width:460px;background:#202125;border:1px solid #38393f;border-radius:22px;padding:20px}
+.sheethead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font-weight:700}
+.close{border:0;border-radius:50%;width:34px;height:34px;background:#33343a;color:white;font-size:20px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.choice{border:0;border-radius:12px;padding:17px 5px;font-size:13px;font-weight:700;color:white}
+.choice.red{background:var(--red)}.choice.yellow{background:var(--yellow);color:#171717}.choice.green{background:var(--green)}
+.clear{display:block;margin:13px auto 0;background:none;border:0;color:var(--muted);padding:9px}
+</style>
+</head>
+<body>
+<main>
+<header><div class="logo">RESET</div><div class="year" id="year"></div></header>
+<div class="nav">
+<button id="prev" aria-label="წინა თვე">‹</button>
+<div class="month" id="month">კალენდარი</div>
+<button id="next" aria-label="შემდეგი თვე">›</button>
+</div>
+<div class="week" id="week">
+<div>ორშ</div><div>სამ</div><div>ოთხ</div><div>ხუთ</div><div>პარ</div><div>შაბ</div><div>კვ</div>
+</div>
+<div class="days" id="days" aria-label="თვის კალენდარი"></div>
+<div class="legend">
+<span><i class="dot" style="background:var(--red)"></i>წითელი</span>
+<span><i class="dot" style="background:var(--yellow)"></i>ყვითელი</span>
+<span><i class="dot" style="background:var(--green)"></i>მწვანე</span>
+</div>
+<section class="stats">
+<div class="stats-title">თვის შეჯამება</div>
+<div class="stats-grid">
+<div class="stat"><div class="num" id="redcount" style="color:var(--red)">0</div><div class="label">წითელი დღე</div></div>
+<div class="stat"><div class="num" id="yellowcount" style="color:var(--yellow)">0</div><div class="label">ყვითელი დღე</div></div>
+<div class="stat"><div class="num" id="greencount" style="color:var(--green)">0</div><div class="label">მწვანე დღე</div></div>
+</div>
+</section>
+</main>
+<div class="overlay" id="overlay">
+<div class="sheet">
+<div class="sheethead"><span id="pickeddate">აირჩიე ფერი</span><button class="close" id="close">×</button></div>
+<div class="choices">
+<button class="choice red" data-color="red">წითელი</button>
+<button class="choice yellow" data-color="yellow">ყვითელი</button>
+<button class="choice green" data-color="green">მწვანე</button>
+</div>
+<button class="clear" id="clear">ფერის წაშლა</button>
+</div>
+</div>
+<script>
+(function(){
+const months=['იანვარი','თებერვალი','მარტი','აპრილი','მაისი','ივნისი','ივლისი','აგვისტო','სექტემბერი','ოქტომბერი','ნოემბერი','დეკემბერი'];
+const today=new Date();let y=today.getFullYear(),m=today.getMonth(),selected=null,marks={};
+try{marks=JSON.parse(localStorage.getItem('reset-calendar-v2')||'{}')||{}}catch(e){marks={}}
+const el=id=>document.getElementById(id);
+function dateKey(year,month,day){return year+'-'+String(month+1).padStart(2,'0')+'-'+String(day).padStart(2,'0')}
+function render(){
+ el('year').textContent=y;el('month').textContent=months[m];
+ const offset=(new Date(y,m,1).getDay()+6)%7, total=new Date(y,m+1,0).getDate();
+ let out='';
+ for(let i=0;i<offset;i++)out+='<div class="day empty" aria-hidden="true"></div>';
+ for(let d=1;d<=total;d++){
+  const k=dateKey(y,m,d),c=marks[k]||'',isToday=y===today.getFullYear()&&m===today.getMonth()&&d===today.getDate();
+  out+='<button type="button" class="day '+c+(isToday?' today':'')+'" data-day="'+d+'">'+d+'</button>';
+ }
+ el('days').innerHTML=out;
+ el('days').querySelectorAll('[data-day]').forEach(b=>b.addEventListener('click',()=>openDay(Number(b.dataset.day))));
+ const prefix=y+'-'+String(m+1).padStart(2,'0')+'-';
+ const vals=Object.keys(marks).filter(k=>k.startsWith(prefix)).map(k=>marks[k]);
+ el('redcount').textContent=vals.filter(v=>v==='red').length;
+ el('yellowcount').textContent=vals.filter(v=>v==='yellow').length;
+ el('greencount').textContent=vals.filter(v=>v==='green').length;
+}
+function openDay(d){selected=dateKey(y,m,d);el('pickeddate').textContent=d+' '+months[m]+' '+y;el('overlay').classList.add('show')}
+function close(){el('overlay').classList.remove('show')}
+el('prev').addEventListener('click',()=>{m--;if(m<0){m=11;y--}render()});
+el('next').addEventListener('click',()=>{m++;if(m>11){m=0;y++}render()});
+el('close').addEventListener('click',close);
+el('overlay').addEventListener('click',e=>{if(e.target===el('overlay'))close()});
+document.querySelectorAll('[data-color]').forEach(b=>b.addEventListener('click',()=>{if(!selected)return;marks[selected]=b.dataset.color;try{localStorage.setItem('reset-calendar-v2',JSON.stringify(marks))}catch(e){}render();close()}));
+el('clear').addEventListener('click',()=>{if(!selected)return;delete marks[selected];try{localStorage.setItem('reset-calendar-v2',JSON.stringify(marks))}catch(e){}render();close()});
+render();
+})();
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("service-worker.js").catch(()=>{}));}</script>
+</body>
+</html>
